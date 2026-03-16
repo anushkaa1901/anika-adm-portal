@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anika Institute of Excellence | Official Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-pattern text-slate-800" x-data="portalData()">
+
+    <div class="bg-indigo-900 text-white text-[10px] py-2 px-6 flex justify-between items-center font-bold tracking-widest uppercase">
+        <div><i class="fas fa-phone-alt mr-2"></i> +91 22 4567 8900</div>
+        <div class="hidden md:block">Admissions Open for Session 2026-27 | Apply before June 30th</div>
+        <div><i class="fas fa-envelope mr-2"></i> info@anika.edu.in</div>
+    </div>
+
+    <nav class="glass shadow-md sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-20">
+            <div class="flex items-center space-x-3 cursor-pointer" @click="page = 'home'">
+                <div class="bg-indigo-700 p-2.5 rounded-xl text-white shadow-lg shadow-indigo-200">
+                    <i class="fas fa-university fa-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-2xl tracking-tighter text-slate-900 leading-none">ANIKA <span class="text-indigo-600">INSTITUTE</span></h1>
+                    <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Transforming Lives</span>
+                </div>
+            </div>
+
+            <div class="hidden lg:flex space-x-8 items-center font-bold text-[13px] uppercase tracking-wide">
+                <button @click="page = 'home'" :class="page === 'home' ? 'text-indigo-600' : 'text-slate-600 hover:text-indigo-500'">Home</button>
+                <button @click="page = 'about'" :class="page === 'about' ? 'text-indigo-600' : 'text-slate-600 hover:text-indigo-500'">About</button>
+                <button @click="page = 'academics'" :class="page === 'academics' ? 'text-indigo-600' : 'text-slate-600 hover:text-indigo-500'">Academics</button>
+                
+                <div class="relative group py-2">
+                    <span class="cursor-pointer text-slate-600 group-hover:text-indigo-500">Admissions <i class="fas fa-chevron-down text-[10px] ml-1"></i></span>
+                    <div class="absolute hidden group-hover:block top-full -left-4 w-56 bg-white shadow-2xl rounded-2xl border p-2 mt-1 animate-fade">
+                        <button @click="page = 'apply'" class="w-full text-left px-4 py-3 hover:bg-indigo-50 rounded-xl transition text-slate-700">Apply Online</button>
+                        <button @click="page = 'status'" class="w-full text-left px-4 py-3 hover:bg-indigo-50 rounded-xl transition text-slate-700">Check App Status</button>
+                        <button @click="page = 'pay'" class="w-full text-left px-4 py-3 hover:bg-indigo-50 rounded-xl transition text-slate-700">Online Fee Payment</button>
+                    </div>
+                </div>
+
+                <button @click="page = 'gallery'" :class="page === 'gallery' ? 'text-indigo-600' : 'text-slate-600 hover:text-indigo-500'">Gallery</button>
+                <button @click="page = 'student corner'" :class="page === 'student corner' ? 'text-indigo-600' : 'text-slate-600 hover:text-indigo-500'">Students</button>
+                <button @click="page = 'contact'" :class="page === 'contact' ? 'text-indigo-600' : 'text-slate-600 hover:text-indigo-500'">Contact</button>
+                <button @click="page = 'admin'" class="bg-slate-900 text-white px-6 py-2.5 rounded-full hover:bg-indigo-600 transition shadow-lg text-[11px]">ADMIN PORTAL</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="min-h-screen">
+
+        <section x-show="page === 'home'" x-cloak class="animate-fade">
+            <div class="relative bg-indigo-950 py-32 px-6 overflow-hidden">
+                <div class="max-w-7xl mx-auto relative z-10 grid md:grid-cols-2 items-center gap-12">
+                    <div class="space-y-8">
+                        <div class="inline-flex items-center space-x-2 bg-indigo-800/50 border border-indigo-700 px-4 py-2 rounded-full text-indigo-200 text-xs font-bold">
+                            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                            <span>NIRF Ranked #12 in Excellence</span>
+                        </div>
+                        <h2 class="text-6xl font-black text-white leading-[1.1]">Build a Career That <span class="text-indigo-400">Matters.</span></h2>
+                        <p class="text-xl text-indigo-100/70 leading-relaxed">India's premier institute for technology and research. Empowering students with cutting-edge skills and global perspectives.</p>
+                        <div class="flex space-x-6">
+                            <button @click="page = 'apply'" class="bg-indigo-600 text-white px-10 py-5 rounded-2xl font-black text-lg shadow-2xl shadow-indigo-500/20 hover:scale-105 transition">START YOUR JOURNEY</button>
+                            <div class="flex items-center space-x-3 text-white">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center cursor-pointer hover:bg-white/20"><i class="fas fa-play"></i></div>
+                                <span class="font-bold">Watch Campus Tour</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute right-0 top-0 w-1/3 h-full bg-indigo-900/50 skew-x-12 transform translate-x-20"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto -mt-16 relative z-20 px-6 grid md:grid-cols-4 gap-6">
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col items-center text-center">
+                    <i class="fas fa-user-graduate text-3xl text-indigo-600 mb-4"></i>
+                    <h4 class="text-2xl font-black">95%</h4>
+                    <p class="text-slate-500 text-xs font-bold uppercase">Placement Record</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col items-center text-center">
+                    <i class="fas fa-laptop-code text-3xl text-indigo-600 mb-4"></i>
+                    <h4 class="text-2xl font-black">200+</h4>
+                    <p class="text-slate-500 text-xs font-bold uppercase">Industry Partners</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col items-center text-center">
+                    <i class="fas fa-award text-3xl text-indigo-600 mb-4"></i>
+                    <h4 class="text-2xl font-black">NAAC A++</h4>
+                    <p class="text-slate-500 text-xs font-bold uppercase">Accreditation</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col items-center text-center">
+                    <i class="fas fa-microscope text-3xl text-indigo-600 mb-4"></i>
+                    <h4 class="text-2xl font-black">50+</h4>
+                    <p class="text-slate-500 text-xs font-bold uppercase">Research Labs</p>
+                </div>
+            </div>
+        </section>
+
+        <section x-show="page === 'about'" x-cloak class="animate-fade max-w-6xl mx-auto py-20 px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-sm font-black text-indigo-600 uppercase tracking-widest mb-2">Our Legacy</h2>
+                    <h3 class="text-4xl font-black text-slate-900 mb-6 leading-tight">Driving Innovation Since <span class="text-indigo-600">1995.</span></h3>
+                    <div class="space-y-4 text-slate-600 leading-relaxed">
+                        <p>Anika Institute was founded on the principle that quality education should be accessible to all. What started as a small technical college has grown into a multi-disciplinary research university.</p>
+                        <p>Our curriculum is designed in collaboration with giants like Google, Microsoft, and IBM to ensure our students are industry-ready from Day 1.</p>
+                        <p>At Anika Institute, our mission is to empower every student to reach their full potential through personalized learning and a supportive community. Located in Mumbai, our college serves as a hub for creativity, discovery, and personal growth.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="h-64 bg-slate-200 rounded-3xl overflow-hidden shadow-lg border-4 border-white">
+                        <img src="https://images.pexels.com/photos/7683745/pexels-photo-7683745.jpeg?cs=srgb&dl=pexels-rdne-7683745.jpg&fm=jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="h-90 mt-20 rounded-3xl flex items-center justify-center p-6 text-white text-center font-bold">
+                        <img src="https://media.getmyuni.com/azure/college-images-test/silicon-institute-of-technology-sit-bhubaneswar/902afcac8e1848428d7a2f1cf3b5fc98.jpeg">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section x-show="page === 'academics'" x-cloak class="animate-fade max-w-7xl mx-auto py-20 px-6">
+    <div class="text-center mb-16 space-y-4">
+        <h2 class="text-4xl font-black text-slate-900 tracking-tight">Academic Departments</h2>
+        <p class="text-slate-500 max-w-2xl mx-auto">Explore our wide range of undergraduate and postgraduate programs designed for the modern world.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+        <template x-for="dept in departments">
+            <div class="group bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+                <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-indigo-600 group-hover:text-white transition">
+                    <i :class="dept.icon" class="text-2xl"></i>
+                </div>
+
+                <h3 class="text-2xl font-black mb-4 group-hover:text-indigo-600" x-text="dept.name"></h3>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6" x-text="dept.desc"></p>
+                
+                <button @click="openCurriculum(dept)" 
+                        class="w-full py-4 border-2 border-slate-100 rounded-2xl font-bold text-sm hover:bg-slate-900 hover:text-white transition-all">
+                    VIEW CURRICULUM
+                </button>
+            </div>
+        </template>
+    </div>
+</section>
+
+<div x-show="showCurriculumModal" x-cloak 
+     class="fixed inset-0 z-[110] flex items-center justify-center p-6 bg-slate-900/90 backdrop-blur-lg">
+    
+    <div @click.away="closeCurriculum()" 
+         class="bg-white rounded-[50px] w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-fade">
+        
+        <div class="p-10 border-b flex justify-between items-center bg-slate-50">
+            <div>
+                <div class="flex items-center space-x-4 mb-2">
+                    <div class="w-12 h-12 bg-indigo-600 text-white rounded-2xl flex items-center justify-center">
+                        <i :class="selectedDept?.icon"></i>
+                    </div>
+                    <h2 class="text-3xl font-black text-slate-900" x-text="selectedDept?.name"></h2>
+                </div>
+                <p class="text-slate-500 font-medium" x-text="selectedDept?.desc"></p>
+            </div>
+            <button @click="closeCurriculum()" class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center hover:bg-red-100 hover:text-red-600 transition">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="p-10 overflow-y-auto space-y-10">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h4 class="text-lg font-black uppercase tracking-widest text-indigo-600">Semester 01</h4>
+                    <ul class="space-y-3">
+                        <li class="p-4 bg-slate-50 rounded-2xl flex justify-between items-center">
+                            <span class="font-bold">Core Fundamentals</span>
+                            <span class="text-[10px] bg-white px-2 py-1 rounded-lg border font-black text-slate-400">4 CREDITS</span>
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-2xl flex justify-between items-center">
+                            <span class="font-bold">Mathematics for Engineers</span>
+                            <span class="text-[10px] bg-white px-2 py-1 rounded-lg border font-black text-slate-400">3 CREDITS</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="text-lg font-black uppercase tracking-widest text-indigo-600">Semester 02</h4>
+                    <ul class="space-y-3">
+                        <li class="p-4 bg-slate-50 rounded-2xl flex justify-between items-center">
+                            <span class="font-bold">Advanced Lab Practice</span>
+                            <span class="text-[10px] bg-white px-2 py-1 rounded-lg border font-black text-slate-400">5 CREDITS</span>
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-2xl flex justify-between items-center">
+                            <span class="font-bold">Communication Skills</span>
+                            <span class="text-[10px] bg-white px-2 py-1 rounded-lg border font-black text-slate-400">2 CREDITS</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-indigo-50 p-8 rounded-[35px] flex items-center justify-between">
+                <div class="flex items-center space-x-6">
+                    <div class="flex -space-x-4">
+                        <img src="https://i.pravatar.cc/100?img=1" class="w-12 h-12 rounded-full border-4 border-white">
+                        <img src="https://i.pravatar.cc/100?img=2" class="w-12 h-12 rounded-full border-4 border-white">
+                        <img src="https://i.pravatar.cc/100?img=3" class="w-12 h-12 rounded-full border-4 border-white">
+                    </div>
+                    <div>
+                        <p class="font-black text-slate-900">Expert Faculty</p>
+                        <p class="text-xs text-slate-500">Learn from PhD holders and industry leaders.</p>
+                    </div>
+                </div>
+                <button class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold text-xs uppercase tracking-widest hover:shadow-lg transition">Download Full PDF</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        <section x-show="page === 'gallery'" x-cloak class="animate-fade max-w-7xl mx-auto py-20 px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-slate-900">Campus Gallery</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto mt-4"></div>
+            </div>
+            <div class="gallery-grid">
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 hover:scale-105 transition duration-500">
+                    <img src="https://th.bing.com/th/id/R.bfa433e57bbf4793d64c36f57201aecb?rik=ZsqVl7tsikZDEQ&riu=http%3a%2f%2fimages.unsplash.com%2fphoto-1607237138185-eedd9c632b0b%3fcrop%3dentropy%26cs%3dtinysrgb%26fit%3dmax%26fm%3djpg%26ixid%3dMnwxMjA3fDB8MXxzZWFyY2h8MXx8Y29sbGVnZSUyMGNhbXB1c3x8MHx8fHwxNjI3MDg3OTEw%26ixlib%3drb-1.2.1%26q%3d80%26w%3d1080&ehk=eekDWr5Fx77j%2b2VTDIgWhMYIt%2bHu0XJrjSRFzi%2bGamE%3d&risl=&pid=ImgRaw&r=0" class="w-full h-full object-cover">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 hover:scale-105 transition duration-500">
+                    <img src="https://images.unsplash.com/photo-1492538368677-f6e0afe31dcc?auto=format&fit=crop&w=600" class="w-full h-full object-cover">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 hover:scale-105 transition duration-500">
+                    <img src="https://ada-nc.com/wp-content/uploads/2020/08/Parkland-High-School-ADA-01.jpg" class="w-full h-full object-cover">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 hover:scale-105 transition duration-500">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600" class="w-full h-full object-cover">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 hover:scale-105 transition duration-500">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600" class="w-full h-full object-cover">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 hover:scale-105 transition duration-500">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.eRawl8f_2YUjMYRyoXhxNAHaFj?w=1280&h=960&rs=1&pid=ImgDetMain&o=7&rm=3" class="w-full h-full object-cover">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 hover:scale-105 transition duration-500">
+                    <img src="https://blr.stpaulscollege.edu.in/wp-content/uploads/Library-4-768x432.jpg" class="w-full h-full object-cover">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 hover:scale-105 transition duration-500">
+                    <img src="https://www.christiancollege.ac.in/wp-content/uploads/2025/01/canteen-2.jpg" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </section>
+
+        <section x-show="page === 'student corner'" x-cloak class="animate-fade max-w-7xl mx-auto py-16 px-6">
+    
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+        <div class="bg-white p-6 rounded-[30px] border shadow-sm flex items-center space-x-4">
+            <div class="w-12 h-12 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center text-xl"><i class="fas fa-check-circle"></i></div>
+            <div><p class="text-[10px] uppercase font-black text-slate-400">Attendance</p><p class="text-xl font-black">88%</p></div>
+        </div>
+        <div class="bg-white p-6 rounded-[30px] border shadow-sm flex items-center space-x-4">
+            <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center text-xl"><i class="fas fa-star"></i></div>
+            <div><p class="text-[10px] uppercase font-black text-slate-400">CGPA</p><p class="text-xl font-black">9.2</p></div>
+        </div>
+        <div class="bg-white p-6 rounded-[30px] border shadow-sm flex items-center space-x-4">
+            <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-xl"><i class="fas fa-book-reader"></i></div>
+            <div><p class="text-[10px] uppercase font-black text-slate-400">E-Resources</p><p class="text-xl font-black">90%</p></div>
+        </div>
+        <div class="bg-white p-6 rounded-[30px] border shadow-sm flex items-center space-x-4">
+            <div class="w-12 h-12 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center text-xl"><i class="fas fa-bus"></i></div>
+            <div><p class="text-[10px] uppercase font-black text-slate-400">Transport tracker</p><p class="text-xl font-black">50%</p></div>
+        </div>
+        </div>
+
+    <div class="grid lg:grid-cols-3 gap-10">
+        <div class="lg:col-span-2 space-y-8">
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="relative rounded-[40px] overflow-hidden h-64 group shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-8">
+                        <div>
+                            <span class="text-indigo-400 text-[10px] font-black uppercase">Cultural</span>
+                            <h5 class="text-white font-black text-lg">Dance Fusion 2026</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative rounded-[40px] overflow-hidden h-64 group shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-8">
+                        <div>
+                            <span class="text-orange-400 text-[10px] font-black uppercase">Sports</span>
+                            <h5 class="text-white font-black text-lg">Athletics Championship</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[40px] p-10 border shadow-sm">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-2xl font-black">Digital Notice Board</h3>
+                    <span class="text-xs font-bold text-indigo-600 cursor-pointer">View All Notices →</span>
+                </div>
+                </div>
+        </div>
+
+        <div class="space-y-8">
+            <div class="bg-indigo-900 rounded-[50px] p-8 text-white shadow-2xl relative overflow-hidden">
+                <h3 class="text-xl font-black mb-8 flex items-center">
+                    <i class="fas fa-bolt mr-3 text-yellow-400"></i> Upcoming Events
+                </h3>
+                <div class="space-y-8">
+                    <div class="relative pl-8 border-l border-indigo-700">
+                        <div class="absolute -left-[5px] top-0 w-2 h-2 bg-yellow-400 rounded-full"></div>
+                        <span class="text-[10px] font-bold text-indigo-400 uppercase">March 15, 2026</span>
+                        <h5 class="font-bold text-sm mt-1">Tech-Anika Hackathon</h5>
+                    </div>
+                    <div class="relative pl-8 border-l border-indigo-700">
+                        <div class="absolute -left-[5px] top-0 w-2 h-2 bg-indigo-400 rounded-full"></div>
+                        <span class="text-[10px] font-bold text-indigo-400 uppercase">April 02, 2026</span>
+                        <h5 class="font-bold text-sm mt-1">Cultural Fest 'AURA'</h5>
+                    </div>
+                </div>
+                <button @click="openRegistration()" class="w-full mt-10 py-4 bg-white text-indigo-900 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-yellow-400 transition">Register for Events</button>
+            </div>
+        </div>
+    </div>
+
+    <div x-show="showRegModal" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-900/80 backdrop-blur-md">
+        <div @click.away="showRegModal = false" class="bg-white rounded-[40px] w-full max-w-lg p-10 shadow-2xl animate-fade">
+            
+            <div x-show="regStep === 1">
+                <h2 class="text-2xl font-black mb-2">Select Your Event</h2>
+                <p class="text-slate-500 text-sm mb-8">Pick the event you want to join this semester.</p>
+                <div class="space-y-4">
+                    <div @click="nextRegStep('Tech-Anika Hackathon')" class="p-6 border-2 border-slate-100 rounded-3xl hover:border-indigo-600 transition cursor-pointer flex justify-between items-center group">
+                        <span class="font-bold">Tech-Anika Hackathon</span>
+                        <i class="fas fa-arrow-right text-slate-300 group-hover:text-indigo-600"></i>
+                    </div>
+                    <div @click="nextRegStep('Cultural Fest AURA')" class="p-6 border-2 border-slate-100 rounded-3xl hover:border-indigo-600 transition cursor-pointer flex justify-between items-center group">
+                        <span class="font-bold">Cultural Fest 'AURA'</span>
+                        <i class="fas fa-arrow-right text-slate-300 group-hover:text-indigo-600"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div x-show="regStep === 2">
+                <h2 class="text-2xl font-black mb-2">Enter Details</h2>
+                <p class="text-slate-500 text-sm mb-8">Registering for <span class="text-indigo-600 font-bold" x-text="selectedEvent"></span></p>
+                <div class="space-y-4">
+                    <input type="text" x-model="regName" placeholder="Full Name" class="w-full px-6 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-indigo-600 outline-none">
+                    <button @click="completeRegistration()" class="w-full py-4 bg-indigo-600 text-white rounded-2xl font-black uppercase text-xs tracking-widest">Confirm Registration</button>
+                    <button @click="regStep = 1" class="w-full text-xs font-bold text-slate-400 uppercase">Back</button>
+                </div>
+            </div>
+
+            <div x-show="regStep === 3" class="text-center py-10">
+                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 class="text-2xl font-black mb-2">Success!</h2>
+                <p class="text-slate-500 text-sm mb-8">You have successfully registered for <span class="font-bold" x-text="selectedEvent"></span></p>
+                <button @click="showRegModal = false" class="px-10 py-4 bg-slate-900 text-white rounded-2xl font-black uppercase text-xs tracking-widest">Close Portal</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section x-show="page === 'pay'" x-cloak class="animate-fade max-w-xl mx-auto py-20 px-6">
+    <div class="bg-white p-10 rounded-[40px] shadow-2xl border border-indigo-50 text-center">
+        
+        <div x-show="payStep === 'form'">
+            <div class="flex items-center space-x-3 mb-8 text-left">
+                <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center"><i class="fas fa-credit-card"></i></div>
+                <h2 class="text-2xl font-black">Fee Payment</h2>
+            </div>
+            <div class="space-y-6">
+                <input x-model="payData.id" type="text" placeholder="Application or Enrollment ID" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500">
+                <div class="grid grid-cols-2 gap-4">
+                    <select class="p-4 bg-slate-50 border rounded-2xl outline-none">
+                        <option>Tuition Fee</option>
+                        <option>Exam Fee</option>
+                        <option>Hostel Fee</option>
+                    </select>
+                    <input x-model="payData.amount" type="number" placeholder="Amount (INR)" class="p-4 bg-slate-50 border rounded-2xl outline-none">
+                </div>
+                <button @click="startPaymentFlow()" class="w-full bg-slate-900 text-white py-4 rounded-2xl font-black hover:bg-indigo-600 transition">PROCEED TO SECURE GATEWAY</button>
+                <div class="flex justify-center space-x-4 opacity-40">
+                    <i class="fab fa-cc-visa text-2xl"></i>
+                    <i class="fab fa-cc-mastercard text-2xl"></i>
+                    <i class="fab fa-google-pay text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="payStep === 'scanner'" class="space-y-6 py-4">
+            <h3 class="text-xl font-black">Scan QR Code</h3>
+            <div class="p-6 bg-slate-50 rounded-3xl border-2 border-dashed border-indigo-200 inline-block relative">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=AnikaInstitute" class="mx-auto rounded-lg shadow-lg">
+                <div class="absolute inset-0 border-2 border-indigo-500 rounded-3xl animate-pulse pointer-events-none"></div>
+            </div>
+            <p class="text-sm font-bold text-slate-500">Confirming payment for <span class="text-indigo-600" x-text="'₹' + payData.amount"></span></p>
+            <div class="flex items-center justify-center space-x-2 text-indigo-600 font-bold text-xs uppercase tracking-widest">
+                <i class="fas fa-circle-notch fa-spin"></i>
+                <span>Waiting for confirmation...</span>
+            </div>
+        </div>
+
+        <div x-show="payStep === 'success'" class="py-10 space-y-6">
+            <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-5xl animate-bounce">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div>
+                <h2 class="text-3xl font-black text-slate-900">Payment Successful!</h2>
+                <p class="text-slate-500 mt-2">Your transaction has been processed.</p>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-2xl text-left border border-slate-100">
+                <div class="flex justify-between text-xs font-bold text-slate-400 uppercase">
+                    <span>Transaction ID</span>
+                    <span>Status</span>
+                </div>
+                <div class="flex justify-between font-black text-slate-800 mt-1">
+                    <span x-text="'TXN' + Math.floor(Math.random()*1000000)"></span>
+                    <span class="text-green-600">PAID</span>
+                </div>
+            </div>
+            <button @click="payStep = 'form'; page = 'home'" class="w-full bg-slate-900 text-white py-4 rounded-2xl font-black hover:bg-indigo-600 transition">BACK TO HOME</button>
+        </div>
+
+    </div>
+</section>
+
+
+        <section x-show="page === 'contact'" x-cloak class="animate-fade py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 bg-white p-12 rounded-[50px] shadow-sm border mb-20">
+            <div>
+                <h2 class="text-4xl font-black mb-6">Get in Touch</h2>
+                <p class="text-slate-500 mb-8">Have questions about admissions or campus life? Our team is here to help you.</p>
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center"><i class="fas fa-map-marker-alt"></i></div>
+                        <span class="font-bold">Knowledge Park, Mumbai, India</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center"><i class="fas fa-phone"></i></div>
+                        <span class="font-bold">+91 22 4567 8900</span>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <input type="text" placeholder="Name" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500">
+                <input type="email" placeholder="Email" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500">
+                <textarea placeholder="Your Message" rows="4" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                <button @click="sendContactMessage()" class="w-full bg-indigo-600 text-white py-4 rounded-2xl font-black hover:bg-slate-900 transition">SEND MESSAGE</button>
+            </div>
+        </div>
+
+        <div class="w-full h-[400px] rounded-[40px] overflow-hidden shadow-2xl border-4 border-white">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120610.96342203993!2d72.80231904791557!3d19.147427289568917!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                class="w-full h-full grayscale hover:grayscale-0 transition-all duration-700" 
+                style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+        
+        <div class="h-20"></div> 
+    </div>
+</section>
+
+        <section x-show="page === 'apply'" x-cloak class="animate-fade max-w-xl mx-auto py-20 px-6">
+            <div class="bg-white p-12 rounded-[50px] shadow-2xl border border-slate-100">
+                <h2 class="text-3xl font-black mb-2 text-center">Apply for Admission</h2>
+                <p class="text-center text-slate-500 mb-10 text-sm">Provide your official details as per your Aadhaar/Passport.</p>
+                <form @submit.prevent="submitForm()" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input x-model="formData.first" required type="text" placeholder="First Name" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500">
+                        <input x-model="formData.last" required type="text" placeholder="Last Name" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <input x-model="formData.email" required type="email" placeholder="Email Address" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-400 uppercase ml-2">Preferred Program</label>
+                        <select x-model="formData.program" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 font-bold text-slate-600">
+                            <option>B.Tech Computer Science</option>
+                            <option>MBA (Global Business)</option>
+                            <option>B.Sc Data Analytics</option>
+                             <option>B.Sc Information Technology</option>
+                             <option>Biotechnology </option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 text-white py-5 rounded-2xl font-black text-lg hover:bg-slate-900 transition-all shadow-xl shadow-indigo-100">SUBMIT APPLICATION</button>
+                </form>
+            </div>
+        </section>
+
+        <section x-show="page === 'status'" x-cloak class="animate-fade max-w-xl mx-auto py-32 px-6 text-center">
+            <h2 class="text-4xl font-black mb-4">Track Application</h2>
+            <p class="text-slate-500 mb-12">Enter your 7-digit Application Reference ID.</p>
+            <div class="bg-white p-10 rounded-[50px] shadow-2xl border border-slate-100 flex flex-col space-y-6">
+                <input x-model="searchID" type="text" placeholder="SIT-0000" class="w-full p-6 bg-slate-50 border rounded-3xl text-center text-2xl font-black uppercase tracking-[10px] outline-none border-indigo-100 focus:border-indigo-500">
+                <button @click="checkStatus()" class="w-full bg-slate-900 text-white py-5 rounded-2xl font-black">FETCH RECORDS</button>
+            </div>
+            <template x-if="searchResult">
+                <div class="mt-10 p-10 bg-white border-2 border-green-500 rounded-[40px] text-left relative overflow-hidden shadow-xl">
+                    <div class="absolute top-0 right-0 p-4 bg-green-500 text-white font-black text-[10px] rounded-bl-xl uppercase tracking-widest" x-text="searchResult.status"></div>
+                    <h3 class="text-xl font-black text-slate-900 mb-2" x-text="searchResult.first + ' ' + searchResult.last"></h3>
+                    <p class="text-sm text-slate-500 font-bold mb-4" x-text="searchResult.program"></p>
+                    <div class="bg-slate-50 p-4 rounded-xl text-xs font-bold text-indigo-600 uppercase tracking-widest">Decision Pending Review</div>
+                </div>
+            </template>
+        </section>
+
+
+        <!-----ADMIN PAGE------>
+
+        <section x-show="page === 'admin'" x-cloak class="animate-fade max-w-7xl mx-auto py-20 px-6">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h2 class="text-4xl font-black">Management System</h2>
+                    <p class="text-slate-500">Registrar Control Panel</p>
+                </div>
+                <div class="bg-white px-6 py-3 rounded-2xl border shadow-sm text-center">
+                    <p class="text-xs font-bold text-slate-400 uppercase">Applications</p>
+                    <p class="text-xl font-black text-indigo-600" x-text="applications.length"></p>
+                </div>
+            </div>
+            <div class="bg-white rounded-[40px] shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-900 text-slate-300 text-[10px] uppercase font-black tracking-widest">
+                        <tr>
+                            <th class="p-6">ID</th>
+                            <th class="p-6">Student Info</th>
+                            <th class="p-6">Program</th>
+                            <th class="p-6">Status</th>
+                            <th class="p-6">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <template x-for="app in applications" :key="app.id">
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="p-6 font-black text-indigo-600" x-text="app.id"></td>
+                                <td class="p-6">
+                                    <p class="font-black text-slate-900" x-text="app.first + ' ' + app.last"></p>
+                                    <p class="text-xs text-slate-400" x-text="app.email"></p>
+                                </td>
+                                <td class="p-6 text-sm font-bold text-slate-600" x-text="app.program"></td>
+                                <td class="p-6">
+                                    <span :class="app.status === 'Accepted' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'" class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-tighter" x-text="app.status"></span>
+                                </td>
+                                <td class="p-6">
+                                    <button @click="updateStatus(app.id, 'Accepted')" class="bg-indigo-600 text-white w-10 h-10 rounded-xl hover:bg-slate-900 transition"><i class="fas fa-check"></i></button>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-----FOOTER PAGE------>
+
+<footer class="bg-slate-900 text-white py-10 px-6">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+        <div class="space-y-3">
+            <h2 class="text-xl font-black tracking-tighter">ANIKA <span class="text-indigo-400">INSTITUTE</span></h2>
+            <p class="text-slate-400 text-xs leading-relaxed">Accredited by UGC & NAAC A++. Leading the way in digital education and research excellence since 1995.</p>
+        </div>
+        
+        <div class="space-y-2">
+            <h4 class="font-bold text-[10px] uppercase tracking-[2px] text-indigo-400">Contact Us</h4>
+            <p class="text-slate-300 text-xs"><i class="fas fa-envelope mr-2"></i> admissions@anika.edu.in</p>
+            <p class="text-slate-300 text-xs"><i class="fas fa-phone mr-2"></i> +91 22 9876 5432</p>
+        </div>
+
+        <div class="space-y-2">
+            <h4 class="font-bold text-[10px] uppercase tracking-[2px] text-indigo-400">Office Hours</h4>
+            <p class="text-slate-300 text-xs">Mon - Fri: 9:00 AM - 5:00 PM</p>
+            <p class="text-slate-300 text-xs">Sat: 10:00 AM - 2:00 PM</p>
+        </div>
+
+        <div class="space-y-3">
+            <h4 class="font-bold text-[10px] uppercase tracking-[2px] text-indigo-400">Connect</h4>
+            <div class="flex space-x-4 text-slate-400">
+                <i class="fab fa-facebook-f hover:text-white cursor-pointer"></i>
+                <i class="fab fa-twitter hover:text-white cursor-pointer"></i>
+                <i class="fab fa-linkedin-in hover:text-white cursor-pointer"></i>
+                <i class="fab fa-instagram hover:text-white cursor-pointer"></i>
+            </div>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-slate-800 mt-8 pt-6 text-center text-[9px] text-slate-500 font-bold uppercase tracking-widest">
+        © 2026 Anika Admission Portal | Designed for Excellence
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
